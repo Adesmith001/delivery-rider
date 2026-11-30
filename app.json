@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Delivery Rider", "slug": "delivery-rider", "scheme": "delivery-rider", "version": "1.0.0",
+    "orientation": "portrait", "userInterfaceStyle": "light",
+    "ios": { "bundleIdentifier": "com.adesmith.deliveryrider", "supportsTablet": false },
+    "android": { "package": "com.adesmith.deliveryrider" },
+    "web": { "bundler": "metro", "output": "static" },
+    "plugins": ["expo-router", "expo-secure-store", ["expo-location", {"locationWhenInUsePermission":"Share your position so dispatch can offer nearby deliveries.","locationAlwaysAndWhenInUsePermission":"Share your position while on duty so customers can track their delivery.","isIosBackgroundLocationEnabled":true,"isAndroidBackgroundLocationEnabled":true,"isAndroidForegroundServiceEnabled":true}], "expo-notifications"]
+  }
+}
