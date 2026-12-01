@@ -11,7 +11,7 @@ const storage = {
     ? Promise.resolve(typeof localStorage === 'undefined' ? null : localStorage.getItem(name))
     : SecureStore.getItemAsync(name),
   setItem: (name: string, value: string) => Platform.OS === 'web'
-    ? Promise.resolve(localStorage.setItem(name, value)) : SecureStore.setItemAsync(name, value),
+    ? Promise.resolve(localStorage.setItem(name, value)) : SecureStore.setItemAsync(name, value, { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY }),
   removeItem: (name: string) => Platform.OS === 'web'
     ? Promise.resolve(localStorage.removeItem(name)) : SecureStore.deleteItemAsync(name),
 };

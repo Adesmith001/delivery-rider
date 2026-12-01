@@ -5,7 +5,7 @@ export function Button({ title, onPress, disabled = false, quiet = false }: {
 }) {
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
     style={({ pressed }) => ({ minHeight: 52, justifyContent: 'center', alignItems: 'center', padding: 14,
-      borderRadius: 12, backgroundColor: quiet ? colors.mint : colors.green, opacity: disabled ? 0.45 : pressed ? 0.75 : 1 })}>
+      borderRadius: 16, backgroundColor: quiet ? colors.mint : colors.green, opacity: disabled ? 0.45 : pressed ? 0.75 : 1 })}>
     <Text style={{ color: quiet ? colors.green : '#FFF', fontSize: 16, fontWeight: '700' }}>{title}</Text>
   </Pressable>;
 }
