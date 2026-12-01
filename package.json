@@ -35,7 +35,7 @@
   "scripts": {
     "start": "expo start",
     "web": "expo start --web",
-    "lint": "expo lint",
+    "lint": "expo lint lib screens components src tests contracts",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.cjs",
     "export": "expo export --platform web",

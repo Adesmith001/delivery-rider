@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from '../../lib/auth';
+import '../../lib/tracking';
 export default function Layout() {
   return <SafeAreaProvider><AuthProvider><StatusBar style="dark" />
     <Stack screenOptions={{ headerShown: false }} />

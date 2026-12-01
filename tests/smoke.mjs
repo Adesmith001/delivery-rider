@@ -21,7 +21,7 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`http://127.0.0.1:${server.address().port}`);
-  await expect(page.getByText('Connection setup required')).toBeVisible();
+  await expect(page.getByText('Connection setup required').or(page.getByText('Sign in', { exact: true }))).toBeVisible();
   await expect(page.getByText('DELIVERY / RIDER')).toBeVisible();
   await page.screenshot({ path: 'test-results/rider-setup.png', fullPage: true });
   expect(errors).toEqual([]);

@@ -34,6 +34,7 @@ try {
     address: { name: 'Tomi Ade', address: '12 Admiralty Way, Lekki Phase 1', phone: '08012345678', lat: 6.44, lng: 3.47 } };
   let failLoad = true;
   let completions = 0;
+  let available = true;
   await page.routeWebSocket('wss://rider-test.supabase.co/**', socket => socket.close());
   await page.route('https://rider-test.supabase.co/**', async route => {
     const resource = new URL(route.request().url()).pathname.split('/').pop();
@@ -43,9 +44,11 @@ try {
       if (failLoad) { await route.fulfill({ status: 400, json: { message: 'Connection interrupted. Refresh to retry.' } }); return; }
       data = [order];
     } else if (resource === 'offers') data = [];
-    else if (resource === 'riders') data = { available: true };
+    else if (resource === 'riders') data = { available };
     else if (resource === 'settings') data = { name: 'Store', pickup_address: 'Lekki Phase 1', pickup_lat: 6.4474, pickup_lng: 3.4723 };
     else if (resource === 'order_items') data = [{ id: 'item', order_id: order.id, name: 'Jollof Rice & Chicken', quantity: 1, unit_kobo: 650000 }];
+    else if (resource === 'set_rider_availability') { available = route.request().postDataJSON().p_available; data = null; }
+    else if (resource === 'logout') data = {};
     else if (resource === 'transition_order') {
       const input = route.request().postDataJSON();
       if (input.p_status === 'delivered' && input.p_pin !== '123456') data = { error: 'Delivery PIN is incorrect' };
@@ -76,6 +79,10 @@ try {
   await expect(page.getByText('Cash reconciliation pending')).toBeVisible();
   await page.screenshot({ path: 'test-results/rider-history.png', fullPage: true });
   expect(completions).toBe(1);
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Email me a sign-in link', exact: true })).toBeVisible();
+  expect(available).toBe(false);
+  expect(await page.evaluate(() => localStorage.getItem('sb-rider-test-auth-token'))).toBeNull();
   expect(errors).toEqual([]);
-  console.log('Mocked connected rider flow passed retry, pickup, PIN failure, explicit cash collection, completion, and history.');
+  console.log('Mocked connected rider flow passed retry, pickup, PIN failure, cash collection, history, and sign-out cleanup.');
 } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }
