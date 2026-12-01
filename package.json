@@ -39,7 +39,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.cjs",
     "export": "expo export --platform web",
-    "test:smoke": "node tests/smoke.mjs"
+    "test:smoke": "node tests/smoke.mjs",
+    "test:workflow": "node tests/workflow.mjs"
   },
   "private": true
 }

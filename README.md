@@ -17,3 +17,11 @@ Use `preview` for internal acceptance and `production` for store releases. Envir
 ## Verification limits
 
 A configured staging Supabase project and a provisioned rider account are needed for connected acceptance. Physical-device location, notification, signing, and store acceptance remain pending until these accounts and devices are available.
+
+## Delivery workflow
+
+A dispatcher assigns the order while the rider is on duty. The app refreshes through realtime updates and a 15-second reconnect poll. Riders can call the customer, open navigation, and confirm pickup only after the store marks an order ready. At handoff, enter the customer's PIN. Cash orders require explicit confirmation of the full amount collected. An incorrect PIN stays visible and the backend records attempts. After five incorrect attempts, dispatch must resolve the delivery exception.
+
+Use Report failed handoff if the customer cannot receive the order. Dispatch resolves the return or completion in the dashboard. Completed and cancelled deliveries appear in history with cash reconciliation status. Finish an active delivery before going off duty.
+
+The backend schema and transport snapshots are copied from delivery-admin/contracts. Update them from the same released migration version when the backend changes. `npm run test:workflow` builds a separate test export and runs a mocked connected browser flow covering request retry, pickup, incorrect PIN, cash confirmation, and history. This fixture verifies client behavior against the transport contract. Live Supabase and physical-device acceptance are tracked separately.
