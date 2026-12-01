@@ -1,6 +1,7 @@
 import { AppState, Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { createClient } from '@supabase/supabase-js';
+import type { Database } from '../contracts/database.types';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
@@ -14,7 +15,7 @@ const storage = {
   removeItem: (name: string) => Platform.OS === 'web'
     ? Promise.resolve(localStorage.removeItem(name)) : SecureStore.deleteItemAsync(name),
 };
-export const client = createClient(url || 'https://unconfigured.supabase.co', key || 'unconfigured', {
+export const client = createClient<Database>(url || 'https://unconfigured.supabase.co', key || 'unconfigured', {
   auth: { storage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
 });
 if (Platform.OS !== 'web') {
